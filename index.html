@@ -197,6 +197,25 @@ body.in-day .tabbar{transform:translateY(140%);opacity:0;pointer-events:none}
 .set-btn.done{background:var(--accent);border:1.5px solid var(--accent);color:var(--on-accent);cursor:pointer}
 .set-btn.done small{opacity:.75}
 .set-btn:active{transform:scale(.92)}
+.alt-row{display:flex;align-items:center;gap:8px;margin:-2px 0 10px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none;line-height:1.3}
+.alt-row svg.i{width:16px;height:16px;color:var(--accent-ink)}
+.alt-row b{color:var(--accent-ink);font-weight:700}
+.alt-dots{display:flex;gap:4px;flex-shrink:0}
+.alt-dots i{width:6px;height:6px;border-radius:3px;background:var(--border)}
+.alt-dots i.on{background:var(--accent-ink);width:14px}
+.excard.swl{animation:swl .28s ease}
+.excard.swr{animation:swr .28s ease}
+@keyframes swl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes swr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
+.set-btn.wu{border-color:var(--warn);color:var(--warn);cursor:pointer}
+.set-btn.wu.done{background:var(--warn);border:1.5px solid var(--warn);color:#111}
+.light .set-btn.wu{border-color:#9A5B00;color:#9A5B00}
+.light .set-btn.wu.done{background:#FFB83C;border-color:#FFB83C;color:#111}
+.run-btns{display:flex;gap:8px;padding:6px 14px 14px}
+.run-btns button{flex:1;height:52px;border-radius:14px;border:none;font-weight:800;font-size:15px;cursor:pointer}
+.run-go{background:var(--card);color:var(--text)}
+.run-ok{background:var(--accent);color:var(--on-accent)}
+.excard.done .run-ok{background:var(--card);color:var(--muted)}
 .sets-lbl{font-size:12px;color:var(--muted);margin-left:2px}
 .bot-bar{padding:10px 14px calc(var(--safe-bot) + 10px);background:var(--bg);border-top:1px solid var(--line);flex-shrink:0}
 .prog-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:7px;gap:8px}
@@ -498,28 +517,40 @@ const DAYS = [
  ]},
  {id:2,color:'#3ecf70',bg:'rgba(62,207,112,0.18)',day:'Вторник',title:'Грудь + Трицепс',ss:[
   {lbl:'Упражнения',ex:[
-   {tag:'Грудь (большая) · Нижний пучок',name:'Жим штанги лёжа на горизонтальной скамье',sets:4,reps:'8–10',gif:'bench_press',
+   {key:'d2_press',alt:[
+   {tag:'Грудь (большая) · Нижний пучок',name:'Жим штанги лёжа на горизонтальной скамье',sets:4,reps:'8–10',gif:'bench_press',warm:true,
     steps:['Лечь, лопатки свести и прижать к скамье','Хват чуть шире плеч, поясница нейтральная','Опустить штангу к нижней части груди на вдохе','Выжать вверх на выдохе, не разгибать локти полностью'],
     err:'Не отрывай поясницу от скамьи'},
+   {tag:'Грудь (большая) · Верхний пучок',name:'Жим штанги лёжа на наклонной скамье (30°)',sets:4,reps:'8–10',gif:null,warm:true,
+    steps:['Угол скамьи 30°, лопатки сведены и прижаты к скамье','Хват чуть шире плеч, штанга над верхом груди','Опустить к верхней части груди (под ключицы) на вдохе','Выжать вверх на выдохе, не разгибать локти полностью'],
+    err:'Таз и поясница прижаты к скамье — не выгибайся мостом'}]},
    {tag:'Грудь (большая) · Верхний пучок',name:'Жим гантелей на наклонной скамье (30°)',sets:3,reps:'10–12',gif:'incline_press',
     steps:['Угол скамьи 30–45°, спина прижата','Гантели на уровне плеч, локти чуть ниже','Выжать вверх, сближая гантели','Опустить медленно — полная амплитуда'],
     err:'Угол выше 45° переносит нагрузку на плечи'},
-   {tag:'Грудь (малая) · Изоляция',name:'Разводка гантелей лёжа',sets:3,reps:'12–15',gif:'chest_fly',
-    steps:['Лечь горизонтально, гантели над грудью','Лёгкий сгиб в локтях — зафиксировать','Развести руки до растяжения груди','Свести обратно — движение как объятие'],
-    err:'Слишком большой вес ломает технику'},
+   {tag:'Грудь (малая) · Изоляция',name:'Сведение рук в тренажёре «бабочка»',sets:3,reps:'12–15',gif:null,
+    steps:['Настроить сиденье: рукояти на уровне середины груди','Спина плотно прижата к спинке, лопатки сведены','Свести рукояти перед собой на выдохе, задержать 1 сек','Медленно развести до лёгкого растяжения груди'],
+    err:'Не заводи руки слишком далеко назад — береги плечевой сустав'},
+   {key:'d2_tri1',alt:[
    {tag:'Трицепс (большая) · Изоляция',name:'Французский жим лёжа',sets:3,reps:'10–12',gif:'skull_crusher',
     steps:['Лечь, штанга на прямых руках над грудью','Локти зафиксированы — не двигаются','Опустить гриф ко лбу сгибая локти','Разогнуть обратно — только локтевой сустав'],
     err:'Локти расходятся в стороны = потеря техники'},
+   {tag:'Трицепс (длинная головка) · Изоляция на блоке',name:'Разгибание рук из-за головы на блоке с канатом',sets:3,reps:'12–15',gif:null,
+    steps:['Встать спиной к блоку, канат за головой, одна нога чуть впереди','Корпус немного наклонён вперёд, пресс напряжён','Локти смотрят вперёд-вверх и не двигаются','Разогнуть руки вперёд-вверх, в конце развести концы каната, медленно вернуть за голову'],
+    err:'Не прогибай поясницу — корпус неподвижен, работают только локти'}]},
+   {key:'d2_tri2',alt:[
    {tag:'Трицепс (малая) · Изоляция',name:'Трицепс на блоке (рукоять)',sets:3,reps:'12–15',gif:'tricep_push',
     steps:['Встать лицом к блоку, рукоять сверху','Локти прижать к бокам — не двигаются','Разогнуть руки вниз до полного выпрямления','Медленно вернуть — 2 секунды вверх'],
     err:'Локти уходят вперёд = потеря изоляции'},
    {tag:'Трицепс (малая) · Многосуставное',name:'Отжимания на брусьях (вертикально)',sets:3,reps:'10–12',gif:'dips',
     steps:['Взяться за брусья, тело строго вертикально','Медленно согнуть локти до 90°','Не наклоняться вперёд — акцент на трицепс','Выжать до полного выпрямления рук'],
-    err:'Наклон вперёд переносит нагрузку на грудь'}
+    err:'Наклон вперёд переносит нагрузку на грудь'}]}
   ]}
  ]},
  {id:3,color:'#ff4757',bg:'rgba(255,71,87,0.18)',day:'Четверг',title:'Ноги',ss:[
   {lbl:'Упражнения',ex:[
+   {tag:'Кардио · Разминка',name:'Пробежка 10 минут',cardio:10,gif:null,
+    steps:['Беговая дорожка: первые 2 минуты — быстрый шаг','Дальше лёгкий бег — в таком темпе, чтобы можно было говорить','Последнюю минуту снова шаг, выровнять дыхание','Сразу переходи к жиму ногами, пока мышцы тёплые'],
+    err:'Это разминка, а не кардио-тренировка — не беги на пределе перед ногами'},
    {tag:'Квадрицепс (большая) · Многосуставное',name:'Жим ногами в тренажёре (45°)',sets:4,reps:'10–12',gif:'leg_press',
     steps:['Сесть, поясница прижата к спинке — всегда','Ступни на ширине плеч на платформе','Опустить до 90° в колене','Выжать не разгибая колени полностью'],
     err:'⚠️ Поясница прижата к спинке всё время!'},
@@ -534,8 +565,7 @@ const DAYS = [
     err:'Не отрывай таз — теряешь изоляцию'},
    {tag:'Икроножные (большая) · Изоляция',name:'Подъём на носки стоя',sets:4,reps:'20',gif:'calf_raise',
     steps:['Носки на краю платформы','Опустить пятки ниже — растяжение','Подняться максимально высоко','Задержать 1–2 сек, медленно опустить'],
-    err:'Не укорачивай амплитуду — работай полностью'},
-        {tag:'Квадрицепс + Ягодицы · Многосуставное',name:'Приседания с гирей между ног (гоблет)',sets:5,reps:'15',gif:'leg_press',steps:['Взять гирю двумя руками, стоять ноги на ширине плеч','Медленно присесть — колени по линии носков','Спина прямая весь подход, не округлять поясницу','Встать, выталкивая через пятки'],err:'Не наклоняй поясницу вперёд — спина нейтральна'}
+    err:'Не укорачивай амплитуду — работай полностью'}
   ]}
  ]},
  {id:4,color:'#ffb83c',bg:'rgba(255,184,60,0.18)',day:'Пятница',title:'Бицепс + Задний дельт',ss:[
@@ -546,19 +576,37 @@ const DAYS = [
    {tag:'Бицепс (малая) · Нейтральный хват',name:'Молотки с гантелями',sets:3,reps:'12–15',gif:'hammer_curl',
     steps:['Встать, гантели нейтральным хватом','Локти прижаты как в обычных сгибаниях','Поднять до плеч не разворачивая запястья','Медленно опустить контролируя вес'],
     err:'Не разворачивай кисть — хват нейтральный всегда'},
+   {key:'d4_bic3',alt:[
+   {tag:'Бицепс (короткая головка) · Изоляция',name:'Сгибания рук на скамье Скотта',sets:3,reps:'10–12',gif:null,
+    steps:['Сесть, подмышки плотно на верхнем крае подушки','EZ-гриф или рукояти тренажёра хватом снизу','Согнуть руки до полного сокращения, задержать 1 сек','Опускать медленно до почти прямых рук — не бросать вес вниз'],
+    err:'Не разгибай локти рывком в нижней точке — это нагрузка на связки'},
    {tag:'Бицепс (малая) · Изоляция на блоке',name:'Сгибания на нижнем блоке',sets:3,reps:'15',gif:'cable_curl',
     steps:['Встать у нижнего блока, хват снизу','Постоянное натяжение в любой точке','Согнуть руки как в обычных сгибаниях','Медленно опустить — не сбрасывать вес'],
-    err:'Не отводи локти вперёд — они фиксированы'},
+    err:'Не отводи локти вперёд — они фиксированы'}]},
    {tag:'Задний дельт (малые) · Изоляция',name:'Разведения гантелей на заднюю дельту сидя с опорой',sets:3,reps:'15',gif:'reverse_fly',
     steps:['Сесть, грудью опереться на наклонную спинку или колени','Гантели в руках, лёгкий изгиб в локтях','Развести руки в стороны-назад до уровня плеч','Опустить медленно, без рывков'],
     err:'Корпус неподвижен, опора на грудь — поясница не участвует'},
-   {tag:'Задний дельт (малые) · Изоляция на блоке',name:'Тяга канатной рукояти к лицу сидя в блочном тренажёре',sets:3,reps:'15',gif:'cable_row',
-    steps:['Сесть в тренажёр, спина плотно прижата к спинке','Взять канатную рукоять двумя руками','Тянуть к лицу, разводя локти в стороны','Медленно вернуть, не отрывая спину от спинки'],
-    err:'Спина всё время прижата к спинке — поясница не участвует'}
+   {tag:'Задний дельт (малые) · Изоляция на блоке',name:'Тяга канатной рукояти к лицу стоя',sets:3,reps:'15',gif:null,
+    steps:['Блок на уровне лица или чуть выше, канатная рукоять','Взять канат, отойти на шаг назад, руки прямые','Стоять ровно, колени мягкие, пресс напряжён','Тянуть к лицу, разводя концы каната и локти в стороны, медленно вернуть'],
+    err:'Не отклоняйся назад и не помогай корпусом — поясница не участвует'}
   ]}
  ]}
 ];
 DAYS.forEach(d=>{d.ex=d.ss.flatMap(s=>s.ex);});
+// ─── ВАРИАНТЫ (свайп) ───────────────────────────────────────────
+// слот с alt:[A,B] — на тренировке показывается выбранный вариант; у каждого варианта своя история весов
+const altIdx=s=>s.alt?(((ST.alt&&ST.alt[s.key])||0)%s.alt.length):0;
+const activeEx=s=>s.alt?s.alt[altIdx(s)]:s;
+const dayEx=id=>dayById(id).ex.map(activeEx);
+// переименованные упражнения: старое название → новое (история переносится)
+const RENAME={'Тяга канатной рукояти к лицу сидя в блочном тренажёре':'Тяга канатной рукояти к лицу стоя'};
+function migrate(){
+  const rn=o=>{if(!o)return;for(const a in RENAME){if(o[a]!==undefined){if(o[RENAME[a]]===undefined)o[RENAME[a]]=o[a];delete o[a];}}};
+  (ST.hist||[]).forEach(h=>rn(h.ex));
+  Object.values(ST.cur||{}).forEach(c=>{rn(c.log);rn(c.inp);rn(c.wu);});
+  rn(ST.seedW);
+  if(!ST.alt)ST.alt={};
+}
 
 // ─── CYCLE (3 интенсивные + 1 разгрузочная) ─────────────────────
 const PHASES=[
@@ -609,7 +657,11 @@ function load(){
           d.ss.forEach((ss,si)=>ss.ex.forEach((ex,ei)=>{const w=pd.weights&&pd.weights[si+'_'+ei];if(w>0)ST.seedW[ex.name]=w;}));});}
     }
   }catch(e){}
+  migrate();
   if(!ST.start) ST.start=dstr(mondayOf(new Date()));
+  if(!ST.food) ST.food={stage:1,sw:{},eat:{date:'',m:{}}};
+  if(!ST.body) ST.body=seedBody();
+  save();
   if(!ST.food) ST.food={stage:1,sw:{},eat:{date:'',m:{}}};
   if(!ST.body) ST.body=seedBody();
 }
@@ -679,8 +731,8 @@ function setWeek(n){
   save();renderHome();if(document.getElementById('wk-chips'))openSettings();
 }
 function dayProgress(id){
-  const d=dayById(id);const c=ST.cur[id];const ph=curPhase();let tot=0,dn=0;
-  d.ex.forEach(ex=>{const n=setsFor(ex,ph);tot+=n;if(c&&c.date===today())dn+=Math.min((c.log[ex.name]||[]).length,n);});
+  const c=ST.cur[id];const ph=curPhase();let tot=0,dn=0;
+  dayEx(id).forEach(ex=>{if(ex.cardio)return;const n=setsFor(ex,ph);tot+=n;if(c&&c.date===today())dn+=Math.min((c.log[ex.name]||[]).length,n);});
   return {tot,dn,pct:tot?Math.round(dn/tot*100):0};
 }
 function renderHome(){
@@ -801,7 +853,32 @@ function goHome(){
 }
 function finishDay(){const c=sess(curDay);c.done=true;syncHist(curDay);save();showToast('Тренировка сохранена');goHome();}
 
+function runCardHTML(ex,ei){
+  const c=sess(curDay),ok=!!(c.run&&c.run[ex.name]);
+  return `<div class="excard${ok?' done':''}" id="ec_${ei}">
+    <div class="photo-area no-img" id="pa_${ei}">
+      <img id="img_${ei}" alt="">
+      <div class="offline-card"><svg class="i" style="width:40px;height:40px"><use href="#i-timer"/></svg></div>
+      <div class="photo-tag">${esc(ex.tag)}</div>
+      <div class="done-flag">✓ Готово</div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-name"><span class="num">${pad(ei+1)}</span>${esc(ex.name)}</div>
+      <div class="ex-chips"><div class="chip"><b>${ex.cardio}</b> мин</div><div class="chip">лёгкий темп</div><div class="chip">не в подходах</div></div>
+      <div class="steps-tog" onclick="togSteps(${ei},this)"><span class="sarr">›</span> Как бежать</div>
+      <div class="steps-body" id="sb_${ei}">
+        ${ex.steps.map((s,i)=>`<div class="step-row"><div class="step-n">${i+1}</div><div class="step-t">${s}</div></div>`).join('')}
+        ${ex.err?`<div class="step-err"><span><b>Важно:</b> ${ex.err}</span></div>`:''}
+      </div>
+    </div>
+    <div class="run-btns">
+      <button class="run-go" onclick="startRun(${ei})">Таймер ${ex.cardio}:00</button>
+      <button class="run-ok" onclick="togRun(${ei})">${ok?'Отменить':'Выполнено'}</button>
+    </div>
+  </div>`;
+}
 function cardHTML(ex,ei){
+  if(ex.cardio)return runCardHTML(ex,ei);
   const c=sess(curDay),ph=phaseOf(c.date),n=setsFor(ex,ph);
   const log=c.log[ex.name]||[],done=log.length,full=done>=n;
   const inp=inpOf(curDay,ex);const [lo,hi]=repRange(ex.reps);
@@ -816,6 +893,18 @@ function cardHTML(ex,ei){
     if(i===done)return `<div class="set-btn next" onclick="logSet(${ei})">${i+1}<small>отметить</small></div>`;
     return `<div class="set-btn">${i+1}</div>`;
   }).join('');
+  // разминочный подход (не идёт в подходы, тоннаж и прогресс)
+  let warmBtn='',warmTxt='';
+  if(ex.warm){
+    const wu=!!(c.wu&&c.wu[ex.name]);
+    warmBtn=`<div class="set-btn wu${wu?' done':''}" onclick="togWarm(${ei})">Р<small>${wu?'готово':'разминка'}</small></div>`;
+    if(!wu&&!done){const ww=Math.round(inp.w*0.5/2.5)*2.5;
+      warmTxt=`<div class="prev">Сначала 1 разминочный подход: <b>${ww>=20?'~'+fmtW(ww)+' кг':'пустой гриф'} × 12</b> (≈50% рабочего), легко, не до усталости.</div>`;}
+  }
+  // переключение варианта
+  const slot=dayById(curDay).ex[ei];let alt='';
+  if(slot.alt){const ai=altIdx(slot),o=slot.alt[(ai+1)%slot.alt.length];
+    alt=`<div class="alt-row" onclick="swapEx(${ei},1)">${svgI('swap')}<span class="alt-dots">${slot.alt.map((_,i)=>`<i class="${i===ai?'on':''}"></i>`).join('')}</span><span>Свайп — заменить на <b>${esc(o.name)}</b></span></div>`;}
   return `<div class="excard${full?' done':''}" id="ec_${ei}">
     <div class="photo-area no-img" id="pa_${ei}">
       <img id="img_${ei}" alt="">
@@ -825,12 +914,13 @@ function cardHTML(ex,ei){
     </div>
     <div class="ex-body">
       <div class="ex-name"><span class="num">${pad(ei+1)}</span>${esc(ex.name)}</div>
+      ${alt}
       <div class="ex-chips">
         <div class="chip${ph.deload?' dl':''}"><b>${n}</b> подх.</div>
         <div class="chip"><b>${ex.reps}</b> повт.</div>
         <div class="chip">в запасе <b>${ph.rir}</b></div>
       </div>
-      ${prev}${hint}
+      ${prev}${warmTxt}${hint}
       <div class="steps-tog" onclick="togSteps(${ei},this)"><span class="sarr">›</span> Техника выполнения</div>
       <div class="steps-body" id="sb_${ei}">
         ${ex.steps.map((s,i)=>`<div class="step-row"><div class="step-n">${i+1}</div><div class="step-t">${s}</div></div>`).join('')}
@@ -845,7 +935,7 @@ function cardHTML(ex,ei){
         <div class="sval"><input inputmode="numeric" value="${inp.r}" onchange="setInp(${ei},'r',this.value)" onfocus="this.select()"><small>повт.</small></div>
         <button class="sbtn" onclick="chg(${ei},'r',1)">+</button></div>
     </div>`}
-    <div class="sets-row">${btns}<span class="sets-lbl">${done}/${n}</span></div>
+    <div class="sets-row">${warmBtn}${btns}<span class="sets-lbl">${done}/${n}</span></div>
   </div>`;
 }
 function attachPhoto(ex,ei){
@@ -857,26 +947,45 @@ function renderDay(){
   const d=dayById(curDay),ph=curPhase();
   const sc=document.getElementById('day-scroll');
   sc.innerHTML=`<div class="phase-bar${ph.deload?' dl':''}"><b>${ph.name}.</b> ${ph.tip}</div>
-    <div class="ex-list">${d.ex.map((ex,ei)=>cardHTML(ex,ei)).join('')}</div><div style="height:90px"></div>`;
-  d.ex.forEach((ex,ei)=>attachPhoto(ex,ei));
+    <div class="ex-list">${dayEx(curDay).map((ex,ei)=>cardHTML(ex,ei)).join('')}</div><div style="height:90px"></div>`;
+  dayEx(curDay).forEach((ex,ei)=>{attachPhoto(ex,ei);bindSwipe(ei);});
   updProg();
 }
 function updCard(ei){
-  const ex=dayById(curDay).ex[ei];const old=document.getElementById('ec_'+ei);
+  const ex=dayEx(curDay)[ei];const old=document.getElementById('ec_'+ei);
   const open=document.getElementById('sb_'+ei)?.classList.contains('open');
   const t=document.createElement('div');t.innerHTML=cardHTML(ex,ei);old.replaceWith(t.firstElementChild);
-  attachPhoto(ex,ei);
+  attachPhoto(ex,ei);bindSwipe(ei);
   if(open){document.getElementById('sb_'+ei).classList.add('open');document.querySelector('#ec_'+ei+' .sarr').classList.add('open');}
   updProg();
 }
+function swapEx(ei,dir){
+  const slot=dayById(curDay).ex[ei];if(!slot.alt)return;
+  const c=sess(curDay);
+  if((c.log[activeEx(slot).name]||[]).length){showToast('Сегодня уже есть подходы — сначала отмени их');return;}
+  const n=slot.alt.length;ST.alt[slot.key]=((altIdx(slot)+dir)%n+n)%n;save();
+  updCard(ei);const el=document.getElementById('ec_'+ei);if(el)el.classList.add(dir>0?'swl':'swr');
+  if(navigator.vibrate)navigator.vibrate(15);
+}
+function bindSwipe(ei){
+  const el=document.getElementById('ec_'+ei);if(!el||!dayById(curDay).ex[ei].alt)return;
+  let x0=null,y0=0;
+  el.addEventListener('touchstart',e=>{if(e.target.closest('input,.stepper,.set-btn')){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  el.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))swapEx(ei,dx<0?1:-1);},{passive:true});
+}
+function togWarm(ei){const ex=dayEx(curDay)[ei],c=sess(curDay);c.wu=c.wu||{};c.wu[ex.name]=!c.wu[ex.name];save();updCard(ei);
+  if(c.wu[ex.name]){startRest(ST.rest);if(navigator.vibrate)navigator.vibrate(30);}}
+function togRun(ei){const ex=dayEx(curDay)[ei],c=sess(curDay);c.run=c.run||{};c.run[ex.name]=!c.run[ex.name];save();updCard(ei);}
+function startRun(ei){unlockAudio();const ex=dayEx(curDay)[ei];startRest(ex.cardio*60,'run');T.run={day:curDay,name:ex.name};}
 function togSteps(ei,btn){const el=document.getElementById('sb_'+ei);el.classList.toggle('open');btn.querySelector('.sarr').classList.toggle('open',el.classList.contains('open'));}
 function chg(ei,k,dv){
-  const ex=dayById(curDay).ex[ei],inp=inpOf(curDay,ex);
+  const ex=dayEx(curDay)[ei],inp=inpOf(curDay,ex);
   inp[k]=k==='w'?Math.max(0,rnd(inp[k]+dv)):Math.max(1,inp[k]+dv);
   save();const el=document.querySelectorAll('#ec_'+ei+' .sval input')[k==='w'?0:1];if(el)el.value=k==='w'?fmtW(inp[k]):inp[k];
 }
 function setInp(ei,k,v){
-  const ex=dayById(curDay).ex[ei],inp=inpOf(curDay,ex);
+  const ex=dayEx(curDay)[ei],inp=inpOf(curDay,ex);
   const x=parseFloat(String(v).replace(',','.'));
   if(!isNaN(x)&&x>=0)inp[k]=k==='w'?rnd(x):Math.max(1,Math.round(x));
   save();
@@ -885,7 +994,7 @@ function setInp(ei,k,v){
 }
 function logSet(ei){
   unlockAudio();
-  const ex=dayById(curDay).ex[ei],c=sess(curDay),inp=inpOf(curDay,ex);
+  const ex=dayEx(curDay)[ei],c=sess(curDay),inp=inpOf(curDay,ex);
   // взять значение из поля, если его меняли с клавиатуры без blur
   document.querySelectorAll('#ec_'+ei+' .sval input').forEach((el,i)=>{const x=parseFloat(el.value.replace(',','.'));if(!isNaN(x))inp[i?'r':'w']=i?Math.max(1,Math.round(x)):rnd(x);});
   (c.log[ex.name]=c.log[ex.name]||[]).push({w:inp.w,r:inp.r});
@@ -894,7 +1003,7 @@ function logSet(ei){
   if(navigator.vibrate)navigator.vibrate(30);
 }
 function undoSet(ei,i){
-  const ex=dayById(curDay).ex[ei],c=sess(curDay),log=c.log[ex.name]||[];
+  const ex=dayEx(curDay)[ei],c=sess(curDay),log=c.log[ex.name]||[];
   if(i!==log.length-1){showToast('Отменить можно только последний подход');return;}
   if(!confirm('Отменить подход '+(i+1)+' ('+fmtW(log[i].w)+' кг × '+log[i].r+')?'))return;
   const s=log.pop();c.inp[ex.name]={w:s.w,r:s.r};c.done=false;
@@ -909,7 +1018,7 @@ function updProg(){
 }
 
 // ─── TIMER (переживает блокировку и перезапуск) ──────────────────
-let T={dur:90,end:0,left:0,iv:null};   // end — момент окончания; left — остаток на паузе (мс)
+let T={dur:90,end:0,left:0,iv:null,mode:'',run:null};   // end — момент окончания; left — остаток на паузе (мс)
 let ACtx=null;
 function unlockAudio(){try{if(!ACtx)ACtx=new(window.AudioContext||window.webkitAudioContext)();if(ACtx.state==='suspended')ACtx.resume();}catch(e){}}
 function beep(){try{unlockAudio();const a=ACtx;[0,.25,.5].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.3,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.18);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2);});}catch(e){}
@@ -917,8 +1026,8 @@ function beep(){try{unlockAudio();const a=ACtx;[0,.25,.5].forEach(t=>{const o=a.
 const PRESETS=[60,90,120,180];
 const fmtT=ms=>{const s=Math.ceil(ms/1000),m=Math.floor(s/60),x=s%60;return m+':'+pad(x);};
 function remain(){return T.end?Math.max(0,T.end-Date.now()):T.left;}
-function startRest(sec){
-  T.dur=sec;T.end=Date.now()+sec*1000;T.left=0;ST.tEnd=T.end;save();
+function startRest(sec,mode){
+  T.mode=mode||'';T.run=null;T.dur=sec;T.end=Date.now()+sec*1000;T.left=0;ST.tEnd=T.end;save();
   if(!T.iv)T.iv=setInterval(tick,250);tick();
   document.getElementById('overlay').classList.add('open');
 }
@@ -928,19 +1037,22 @@ function tick(){
   disp.textContent=fmtT(r);
   disp.className='tdisp'+(T.end&&r<=10000&&r>0?' warn':'');
   play.textContent=T.end?'⏸':'▶';
-  sub.textContent=T.end?'Отдыхай…':(T.left?'Пауза':'');
+  sub.textContent=T.end?(T.mode==='run'?'Бежим — лёгкий темп':'Отдыхай…'):(T.left?'Пауза':'');
+  document.querySelector('.tlbl').textContent=T.mode==='run'?'Пробежка':'Отдых между подходами';
   renderPresets();
   const pill=document.getElementById('pill');
-  if(T.end||T.left){pill.className='pill'+(document.getElementById('overlay').classList.contains('open')?'':' show');pill.textContent='Отдых '+fmtT(r)+(T.left?' · пауза':'');}
+  if(T.end||T.left){pill.className='pill'+(document.getElementById('overlay').classList.contains('open')?'':' show');pill.textContent=(T.mode==='run'?'Бег ':'Отдых ')+fmtT(r)+(T.left?' · пауза':'');}
   if(T.end&&r<=0)finishRest(Date.now()-T.end);
 }
 function finishRest(lateMs){
+  const run=T.mode==='run'?T.run:null;T.mode='';T.run=null;
   T.end=0;T.left=0;ST.tEnd=0;save();clearInterval(T.iv);T.iv=null;
   beep();
   document.getElementById('tdisp').textContent='0:00';document.getElementById('tdisp').className='tdisp green';
   document.getElementById('tplay').textContent='▶';
   document.getElementById('tsub').textContent='Время вышло — следующий подход';
   const pill=document.getElementById('pill');pill.className='pill end show';pill.textContent='Отдых окончен — подход!';
+  if(run){document.getElementById('tsub').textContent='Пробежка окончена — переходи к упражнениям';pill.textContent='Пробежка окончена!';const c=sess(run.day);(c.run=c.run||{})[run.name]=true;save();if(curDay===run.day)renderDay();}
   if(lateMs>3000)showToast('Отдых закончился '+fmtLate(lateMs)+' назад');
   setTimeout(()=>{if(!T.end&&!T.left)pill.className='pill';},8000);
 }
@@ -962,7 +1074,7 @@ function renderPresets(){
   const cur=ST.rest;
   document.getElementById('tpresets').innerHTML=PRESETS.map(s=>`<div class="tpre${s===cur?' on':''}" onclick="setPreset(${s})">${s%60?Math.floor(s/60)+':'+pad(s%60):s/60+' мин'}</div>`).join('');
 }
-function openTimer(){unlockAudio();if(!T.end&&!T.left)T.dur=ST.rest;document.getElementById('overlay').classList.add('open');tick();}
+function openTimer(){unlockAudio();if(!T.end&&!T.left){T.dur=ST.rest;T.mode='';}document.getElementById('overlay').classList.add('open');tick();}
 function closeTimer(){document.getElementById('overlay').classList.remove('open');tick();}
 function stopTimer(){T.end=0;T.left=0;ST.tEnd=0;save();clearInterval(T.iv);T.iv=null;document.getElementById('pill').className='pill';closeTimer();}
 function overlayTap(e){if(e.target.id==='overlay')closeTimer();}
@@ -1039,11 +1151,15 @@ function bindTips(wrap){
 function renderStats(){
   const sc=document.getElementById('stats-scroll');
   const wd=weeksData(8);
-  const names=[];DAYS.forEach(d=>d.ex.forEach(ex=>names.push({d,ex})));
+  const names=[];DAYS.forEach(d=>d.ex.forEach(s=>(s.alt||[s]).forEach(ex=>{if(!ex.cardio)names.push({d,ex});})));
+  const known=new Set(names.map(o=>o.ex.name));
+  const old=[...new Set(ST.hist.flatMap(h=>Object.keys(h.ex).filter(k=>h.ex[k]&&h.ex[k].length)))].filter(n=>!known.has(n));
   const withData=names.filter(o=>ST.hist.some(h=>h.ex[o.ex.name]&&h.ex[o.ex.name].length));
-  if(!statEx||!names.some(o=>o.ex.name===statEx))statEx=(withData[0]||names[0]).ex.name;
+  if(!statEx||(!known.has(statEx)&&!old.includes(statEx)))statEx=(withData[0]||names[0]).ex.name;
   const pts=ST.hist.filter(h=>h.ex[statEx]&&h.ex[statEx].length).map(h=>{const a=h.ex[statEx];return {date:h.date,dl:h.deload,w:Math.max(...a.map(s=>s.w)),tip:fmtD(h.date)+(h.deload?' · разгрузка':'')+'<br>'+a.map(s=>fmtW(s.w)+'×'+s.r).join(', ')};});
-  const opts=DAYS.map(d=>`<optgroup label="День ${d.id} · ${esc(d.title)}">${d.ex.map(ex=>`<option${ex.name===statEx?' selected':''}>${esc(ex.name)}</option>`).join('')}</optgroup>`).join('');
+  const opt=n=>`<option${n===statEx?' selected':''}>${esc(n)}</option>`;
+  const opts=DAYS.map(d=>`<optgroup label="День ${d.id} · ${esc(d.title)}">${names.filter(o=>o.d===d).map(o=>opt(o.ex.name)).join('')}</optgroup>`).join('')
+    +(old.length?`<optgroup label="Больше нет в программе">${old.map(opt).join('')}</optgroup>`:'');
   const recent=ST.hist.slice(-12).reverse();
   sc.innerHTML=`
     <div class="sec">Объём по неделям</div>
@@ -1323,7 +1439,7 @@ function importData(inp){
   const f=inp.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{try{const p=JSON.parse(r.result);if(!p||p.v!==4||!Array.isArray(p.hist))throw 0;
     if(!confirm('Заменить текущие данные копией ('+p.hist.length+' тренировок)?'))return;
-    ST=Object.assign({v:4,theme:'dark',start:null,wake:true,rest:90,cur:{},hist:[],seedW:{},tEnd:0},p);
+    ST=Object.assign({v:4,theme:'dark',start:null,wake:true,rest:90,cur:{},hist:[],seedW:{},tEnd:0},p);migrate();
     if(!ST.food)ST.food={stage:1,sw:{},eat:{date:'',m:{}}};if(!ST.body)ST.body=seedBody();save();renderHome();showToast('Данные восстановлены');
   }catch(e){alert('Это не файл копии из приложения');}inp.value='';};
   r.readAsText(f);
